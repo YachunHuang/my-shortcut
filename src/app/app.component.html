@@ -146,12 +146,48 @@
 </div>
 <footer class="site-footer">
   <span>&copy; 2025 KiwiTech.</span>
-  <span style="margin-left: 16px">
+</footer>
+
+<!-- Teams 聯絡浮板 -->
+<div
+  id="miniFloatingPanel"
+  class="mini-floating-panel"
+  *ngIf="!showFloatingPanel"
+  cdkDrag
+  title="點我展開 Teams 浮板"
+  (click)="openFloatingPanel()"
+>
+  💬
+</div>
+<div
+  class="floating-panel"
+  id="floatingPanel"
+  *ngIf="showFloatingPanel"
+  cdkDrag
+  style="z-index: 1000"
+>
+  <div class="panel-header">
+    <span style="font-weight: bold">Teams 聯絡</span>
+    <button class="close-panel-btn" (click)="closeFloatingPanel()">✖</button>
+  </div>
+  <div class="panel-content" (click)="openTeams()">
     <a
       href="msteams:/l/chat/0/0?users=yachun@edetw.com"
       style="color: #6264a7; text-decoration: none; font-weight: 500"
       title="點我用 Teams 聯絡"
-      >🧙‍♂️ 發現壞連結？點這召喚</a
-    >
-  </span>
-</footer>
+      >🧙‍♂️ 直接開啟 Teams
+    </a>
+  </div>
+</div>
+
+<div class="blog-section">
+  <swiper-container class="blog-swiper" slides-per-view="1" pagination="true">
+    <swiper-slide *ngFor="let post of blogPosts">
+      <div class="blog-item blog-card">
+        <div class="blog-title">{{ post.title }}</div>
+        <div class="blog-date">{{ post.date }}</div>
+        <div class="blog-content">{{ post.content }}</div>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+</div>
