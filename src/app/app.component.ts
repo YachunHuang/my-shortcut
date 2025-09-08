@@ -1,8 +1,8 @@
 import { CUSTOM_ELEMENTS_SCHEMA, Component, OnInit } from '@angular/core';
+import { CdkDragEnd, CdkDragStart, DragDropModule } from '@angular/cdk/drag-drop';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 import { CommonModule } from '@angular/common';
-import { DragDropModule } from '@angular/cdk/drag-drop';
 import { RouterOutlet } from '@angular/router';
 import { register } from 'swiper/element/bundle';
 
@@ -17,7 +17,7 @@ register();
 })
 export class AppComponent implements OnInit {
   isInternalIp = false;
-  showFloatingPanel = false;
+  isDragging = false;
   blogPosts = [
     {
       title: '便利貼新功能上線',
@@ -40,15 +40,21 @@ export class AppComponent implements OnInit {
     });
   }
 
-  openFloatingPanel() {
-    this.showFloatingPanel = true;
-  }
-
-  closeFloatingPanel() {
-    this.showFloatingPanel = false;
-  }
-
-  openTeams() {
+  openFloatingPanel(event: MouseEvent) {
+    if (this.isDragging) {
+      if (event) event.preventDefault();
+      return;
+    }
     window.open('msteams:/l/chat/0/0?users=yachun@edetw.com');
+  }
+
+  onDragStarted(event: CdkDragStart) {
+    this.isDragging = true;
+  }
+
+  onDragEnded(event: CdkDragEnd) {
+    setTimeout(() => {
+      this.isDragging = false;
+    }, 0);
   }
 }
