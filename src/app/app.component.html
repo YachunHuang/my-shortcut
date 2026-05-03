@@ -170,23 +170,52 @@
 
   </div>
 
-  <!-- Blog / Updates Section -->
-  <section class="updates-section">
-    <h2 class="section-title">
-      <span class="section-title-icon material-icons">assignment</span> 最新更新
-    </h2>
-    <div class="blog-swiper-wrapper">
-      <swiper-container slides-per-view="1" pagination="true">
-        <swiper-slide *ngFor="let post of blogPosts">
-          <div class="blog-card">
-            <div class="blog-card-title">{{ post.title }}</div>
-            <div class="blog-card-date">{{ post.date }}</div>
-            <div class="blog-card-content">{{ post.content }}</div>
+  <!-- Bottom Sections: Updates + Journal -->
+  <div class="bottom-sections">
+
+    <!-- Updates Section -->
+    <section class="updates-section">
+      <h2 class="section-title">
+        <span class="section-title-icon material-icons">rss_feed</span> 更新了什麼?
+      </h2>
+      <div class="updates-list">
+        <div class="update-item" *ngFor="let post of blogPosts">
+          <div class="update-dot"></div>
+          <div class="update-body">
+            <div class="update-title">{{ post.title }}</div>
+            <div class="update-date"><span class="material-icons">calendar_today</span>{{ post.date }}</div>
+            <div class="update-content">{{ post.content }}</div>
           </div>
-        </swiper-slide>
-      </swiper-container>
-    </div>
-  </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal / VLOG Section -->
+    <section class="journal-section">
+      <h2 class="section-title">
+        <span class="section-title-icon material-icons">auto_stories</span> 跟我說說話
+      </h2>
+      <div class="journal-list">
+        <div class="journal-entry" *ngFor="let entry of journalEntries; let last = last">
+          <div class="journal-entry-left">
+            <div class="journal-icon"><span class="material-icons">edit_note</span></div>
+            <div class="journal-timeline-line" *ngIf="!last"></div>
+          </div>
+          <div class="journal-entry-body">
+            <div class="journal-entry-header">
+              <span class="journal-title">{{ entry.title }}</span>
+              <span class="journal-category-badge">{{ entry.category }}</span>
+            </div>
+            <div class="journal-date">
+              <span class="material-icons">schedule</span>{{ entry.date }}
+            </div>
+            <div class="journal-content">{{ entry.content }}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </main>
 
 <footer class="site-footer">

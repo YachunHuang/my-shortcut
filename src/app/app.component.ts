@@ -38,6 +38,21 @@ export class AppComponent implements OnInit {
     // 你可以直接在這裡新增更多文章
   ];
 
+  journalEntries = [
+    {
+      title: '宇宙來的訊息',
+      date: '2026/05/03',
+      category: '胡思亂想',
+      content: '很常在想這些訊息到底是從哪裡來的？抑或是從頭到尾都是自己的潛意識?'
+    },
+    {
+      title: '近期最喜歡的風味',
+      date: '2026/05/02',
+      category: '風味',
+      content: '哥倫比亞 路易莎莊園 蜜桃樂園 水果蜜處理 中淺焙 甜桃、椰子糖、紅茶，學費繳了這麼多漸漸的也大概知道自己喜歡什麼樣的風味，雖然還是講不出風味細節，還覺得好有趣啊~'
+    }
+  ];
+
   constructor(private http: HttpClient) { }
 
   ngOnInit() {
