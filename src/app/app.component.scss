@@ -1,16 +1,13 @@
 // ── Variables ──────────────────────────────────────────────
 $bg-base:       #0d1117;
 $bg-card:       #161b22;
-$bg-card-hover: #1c2129;
 $border-color:  #30363d;
 $border-purple: rgba(139, 92, 246, 0.25);
 $text-primary:  #e6edf3;
 $text-secondary:#8b949e;
 $purple:        #8b5cf6;
 $purple-light:  #a78bfa;
-$teal:          #2dd4bf;
 $blue:          #58a6ff;
-$yellow:        #fbbf24;
 $red:           #f87171;
 
 // ── Header ─────────────────────────────────────────────────
@@ -22,7 +19,6 @@ $red:           #f87171;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid $border-color;
-  padding: 0;
 }
 
 .header-inner {
@@ -51,17 +47,12 @@ $red:           #f87171;
   border-radius: 12px;
   background: rgba(139, 92, 246, 0.15);
   border: 1px solid rgba(139, 92, 246, 0.3);
-
-  .material-icons {
-    font-size: 1.5rem;
-    color: $purple-light;
-  }
+  .material-icons { font-size: 1.5rem; color: $purple-light; }
 }
 
 .header-title {
   font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   margin: 0;
   background: linear-gradient(135deg, $purple-light 0%, $blue 100%);
   -webkit-background-clip: text;
@@ -72,8 +63,7 @@ $red:           #f87171;
 .header-sub {
   font-size: 0.82rem;
   color: $text-secondary;
-  margin: 2px 0 0 0;
-  letter-spacing: 0.02em;
+  margin: 2px 0 0;
 }
 
 .warning-badge {
@@ -87,21 +77,16 @@ $red:           #f87171;
   font-weight: 600;
   padding: 4px 12px;
   border-radius: 999px;
-  letter-spacing: 0.02em;
-
-  .material-icons {
-    font-size: 0.95rem;
-  }
+  .material-icons { font-size: 0.95rem; }
 }
 
-// ── Main Content ────────────────────────────────────────────
+// ── Main / Grid ─────────────────────────────────────────────
 .main-content {
   max-width: 1100px;
   margin: 0 auto;
   padding: 36px 24px 60px;
 }
 
-// ── Cards Grid ─────────────────────────────────────────────
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -114,28 +99,11 @@ $red:           #f87171;
   border: 1px solid $border-color;
   border-radius: 14px;
   padding: 22px 22px 18px;
-  position: relative;
-  transition: border-color 0.22s, box-shadow 0.22s, transform 0.18s;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 14px;
-    background: linear-gradient(135deg, $border-purple 0%, transparent 60%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.22s;
-  }
-
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
   &:hover {
     border-color: $purple;
-    box-shadow: 0 0 0 1px $border-purple, 0 8px 32px rgba(139, 92, 246, 0.12);
+    box-shadow: 0 8px 32px rgba(139, 92, 246, 0.12);
     transform: translateY(-2px);
-
-    &::before {
-      opacity: 1;
-    }
   }
 }
 
@@ -144,65 +112,8 @@ $red:           #f87171;
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-}
-
-.card-header-icon {
-  font-size: 1.2rem;
-  color: $purple-light;
-}
-
-.card-header-text {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: $text-primary;
-  letter-spacing: 0.04em;
-}
-
-// ── Environment Badges ─────────────────────────────────────
-.env-badge {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4px 14px;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
-
-.badge-dev {
-  background: rgba(139, 148, 158, 0.18);
-  border: 1px solid rgba(139, 148, 158, 0.35);
-  color: #8b949e;
-}
-.badge-testing {
-  background: rgba(45, 212, 191, 0.12);
-  border: 1px solid rgba(45, 212, 191, 0.35);
-  color: $teal;
-}
-.badge-release {
-  background: rgba(88, 166, 255, 0.12);
-  border: 1px solid rgba(88, 166, 255, 0.3);
-  color: $blue;
-}
-.badge-prod {
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  color: $yellow;
-}
-.badge-mother {
-  background: rgba(251, 191, 36, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.25);
-  color: #fcd34d;
-}
-.badge-child {
-  background: rgba(45, 212, 191, 0.08);
-  border: 1px solid rgba(45, 212, 191, 0.25);
-  color: $teal;
-}
-.badge-exclusive {
-  background: rgba(167, 139, 250, 0.12);
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  color: $purple-light;
+  &-icon { font-size: 1.2rem; color: $purple-light; }
+  &-text { font-size: 0.9rem; font-weight: 700; color: $text-primary; }
 }
 
 .internal-only-badge {
@@ -216,10 +127,7 @@ $red:           #f87171;
   border: 1px solid rgba(248, 113, 113, 0.3);
   color: $red;
   border-radius: 999px;
-
-  .material-icons {
-    font-size: 0.85rem;
-  }
+  .material-icons { font-size: 0.85rem; }
 }
 
 // ── Card Links ─────────────────────────────────────────────
@@ -253,100 +161,22 @@ $red:           #f87171;
   font-weight: 500;
   text-decoration: none;
   word-break: break-all;
-  transition: color 0.18s;
-  border-bottom: 1px dashed rgba(88, 166, 255, 0.3);
-  padding-bottom: 1px;
-
-  &:hover {
-    color: $purple-light;
-    border-bottom-color: $purple-light;
-  }
+  &:hover { color: $purple-light; }
 }
 
 .card-note {
   font-size: 0.82rem;
   color: $text-secondary;
-  margin: 2px 0 0 0;
+  margin: 2px 0 0;
   line-height: 1.5;
-
   &.danger {
     display: flex;
     align-items: center;
     gap: 4px;
     color: $red;
     font-weight: 600;
-
-    .material-icons {
-      font-size: 0.95rem;
-    }
+    .material-icons { font-size: 0.95rem; }
   }
-}
-
-// ── Updates / Blog Section ──────────────────────────────────
-.updates-section {
-  margin-top: 16px;
-}
-
-.section-title {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: $text-primary;
-  letter-spacing: 0.04em;
-  margin: 0 0 20px 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.section-title-icon {
-  font-size: 1.2rem;
-  color: $purple-light;
-}
-
-.blog-swiper-wrapper {
-  max-width: 500px;
-}
-
-.blog-card {
-  background: $bg-card;
-  border: 1px solid $border-color;
-  border-radius: 14px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.blog-card-title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: $text-primary;
-  padding: 20px 22px 12px;
-  border-bottom: 1px solid $border-color;
-  background: linear-gradient(90deg, rgba(139,92,246,0.06) 0%, transparent 80%);
-}
-
-.blog-card-date {
-  font-size: 0.8rem;
-  color: $text-secondary;
-  padding: 10px 22px 0;
-}
-
-.blog-card-content {
-  font-size: 0.92rem;
-  color: #8b949e;
-  padding: 8px 22px 20px;
-  white-space: pre-line;
-  line-height: 1.6;
-}
-
-// ── Footer ─────────────────────────────────────────────────
-.site-footer {
-  background: $bg-base;
-  border-top: 1px solid $border-color;
-  text-align: center;
-  padding: 28px 0;
-  color: $text-secondary;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
 }
 
 // ── Teams Floating Panel ────────────────────────────────────
@@ -368,40 +198,21 @@ $red:           #f87171;
   align-items: center;
   justify-content: center;
   user-select: none;
-  transition: background 0.2s, box-shadow 0.2s, transform 0.18s;
-
-  .material-icons {
-    font-size: 1.6rem;
-    color: $purple-light;
-  }
-
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  .material-icons { font-size: 1.6rem; color: $purple-light; }
   &:hover {
     background: rgba(98, 100, 167, 0.4);
     box-shadow: 0 6px 28px rgba(139, 92, 246, 0.35);
     transform: scale(1.08);
   }
-
-  &:active {
-    cursor: grabbing;
-  }
+  &:active { cursor: grabbing; }
 }
 
 // ── Responsive ─────────────────────────────────────────────
 @media (max-width: 768px) {
-  .header-inner {
-    padding: 14px 16px;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .main-content {
-    padding: 24px 12px 48px;
-  }
-  .cards-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .blog-swiper-wrapper {
-    max-width: 100%;
-  }
+  .header-inner { padding: 14px 16px; flex-direction: column; align-items: flex-start; }
+  .main-content { padding: 24px 12px 48px; }
+  .cards-grid { grid-template-columns: 1fr; gap: 14px; }
+  .blog-swiper-wrapper { max-width: 100%; }
 }
 

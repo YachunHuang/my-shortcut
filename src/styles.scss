@@ -8,3 +8,67 @@ body {
   margin: 0;
   color: #c9d1d9;
 }
+
+// ── Env Badges (global) ────────────────────────────────────
+.env-badge {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.badge-dev      { background: rgba(139,148,158,.18); border: 1px solid rgba(139,148,158,.35); color: #8b949e; }
+.badge-testing  { background: rgba(45,212,191,.12);  border: 1px solid rgba(45,212,191,.35);  color: #2dd4bf; }
+.badge-release  { background: rgba(88,166,255,.12);  border: 1px solid rgba(88,166,255,.3);   color: #58a6ff; }
+.badge-prod     { background: rgba(251,191,36,.12);  border: 1px solid rgba(251,191,36,.35);  color: #fbbf24; }
+.badge-mother   { background: rgba(251,191,36,.08);  border: 1px solid rgba(251,191,36,.25);  color: #fcd34d; }
+.badge-child    { background: rgba(45,212,191,.08);  border: 1px solid rgba(45,212,191,.25);  color: #2dd4bf; }
+.badge-exclusive{ background: rgba(167,139,250,.12); border: 1px solid rgba(167,139,250,.3);  color: #a78bfa; }
+
+// ── Section Title (global) ─────────────────────────────────
+.updates-section { margin-top: 16px; }
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e6edf3;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title-icon {
+  font-size: 1.2rem;
+  color: #a78bfa;
+}
+
+.blog-swiper-wrapper { max-width: 500px; }
+
+// ── Blog Cards (global) ────────────────────────────────────
+.blog-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.blog-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e6edf3;
+  padding: 20px 22px 12px;
+  border-bottom: 1px solid #30363d;
+}
+.blog-card-date    { font-size: .8rem;  color: #8b949e; padding: 10px 22px 0; }
+.blog-card-content { font-size: .92rem; color: #8b949e; padding: 8px 22px 20px; white-space: pre-line; line-height: 1.6; }
+
+// ── Footer (global) ────────────────────────────────────────
+.site-footer {
+  border-top: 1px solid #30363d;
+  text-align: center;
+  padding: 28px 0;
+  color: #8b949e;
+  font-size: .85rem;
+}
