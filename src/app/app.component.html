@@ -1,162 +1,196 @@
-<div class="site-header">
-  <h2>UOF X 測試站台便利貼</h2>
-  <div
-    class="header-meta"
-    style="color: #d32f2f; font-weight: bold;"
-  >
-    ⚠️ 僅限內網使用，請勿外流
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title-group">
+      <div class="header-icon"><span class="material-icons">link</span></div>
+      <div>
+        <h1 class="header-title">UOF X 測試站台</h1>
+        <p class="header-sub">快速連結便利貼</p>
+      </div>
+    </div>
+    <div class="header-warning">
+      <span class="warning-badge"><span class="material-icons">warning</span> 僅限內網使用，請勿外流</span>
+    </div>
   </div>
-</div>
-<div class="link-content">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title dev-bg">Dev</span>
-          <div class="link-url">
-            <span>前台</span>
-            <a href="https://xdlab.edetw.com/" target="_blank"
-              >https://xdlab.edetw.com/</a
-            >
-          </div>
-          <div class="link-url">
-            <span>後台</span>
-            <a href="https://xdlab.edetw.com:16890/" target="_blank"
-              >https://xdlab.edetw.com:16890/</a
-            >
-          </div>
-          <div class="link-url">
-            <span>App</span>
-            <a href="http://172.16.3.140:9000/" target="_blank"
-              >http://172.16.3.140:9000/</a
-            >
-          </div>
-        </div>
+</header>
+
+<!-- Link Cards -->
+<main class="main-content">
+  <div class="cards-grid">
+
+    <!-- Dev -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-dev">Dev</span>
       </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title testing-bg">Testing</span>
-          <div class="link-url">
-            <span>前台</span>
-            <a href="https://xtlab.edetw.com/" target="_blank"
-              >https://xtlab.edetw.com/</a
-            >
-          </div>
-          <div class="link-url">
-            <span>後台</span>
-            <a href="https://xtlab.edetw.com:16890/" target="_blank"
-              >https://xtlab.edetw.com:16890/</a
-            >
-          </div>
-          <div class="link-url">
-            <span>App</span>
-            <a href="http://172.16.3.143:9000/" target="_blank"
-              >http://172.16.3.143:9000/</a
-            >
-          </div>
+      <div class="card-links">
+        <div class="link-row">
+          <span class="link-label">前台</span>
+          <a href="https://xdlab.edetw.com/" target="_blank" class="link-anchor">https://xdlab.edetw.com/</a>
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title r-bg">R</span>
-          <div class="link-url">
-            <a href="https://uofx.edetw.com/ede2" target="_blank"
-              >https://uofx.edetw.com/ede2</a
-            >
-          </div>
+        <div class="link-row">
+          <span class="link-label">後台</span>
+          <a href="https://xdlab.edetw.com:16890/" target="_blank" class="link-anchor">https://xdlab.edetw.com:16890/</a>
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title r-bg">PR</span>
-          <div class="link-url">
-            <a href="https://uofxt.edetw.com/ede2" target="_blank"
-              >https://uofxt.edetw.com/ede2</a
-            >
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title p-bg">P</span>
-          <div class="link-url">
-            <a href="https://x.uof.tw/pede" target="_blank"
-              >https://x.uof.tw/pede</a
-            >
-          </div>
-          <div style="color: #888; font-size: 0.98em; margin-top: 2px">
-            e秒簽，沒有啟用外部串接
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title p-bg">PP</span>
-          <div class="link-url">
-            <a href="https://uofxp.edetw.com/" target="_blank"
-              >https://uofxp.edetw.com/</a
-            >
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6" *ngIf="isInternalIp">
-        <div class="link-info">
-          <span class="link-title mother-bg">母</span>
-          <div class="link-url">
-            <a href="https://demoxdev.edetw.com" target="_blank"
-              >https://demoxdev.edetw.com</a
-            >
-          </div>
-          <div style="color: #888; font-size: 0.98em; margin-top: 2px">
-            DB 每日定時還原到子站，只保留 demo 用的公司別
-          </div>
-          <div class="link-desc" style="color: #d32f2f; font-weight: bold">
-            ⚠️ 僅限內部使用，勿外流
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title child-bg">子</span>
-          <div class="link-url">
-            <a href="https://demox.edetw.com/demo" target="_blank"
-              >https://demox.edetw.com/demo</a
-            >
-          </div>
-          <div style="color: #888; font-size: 0.98em; margin-top: 2px">
-            供客戶 demo 使用，來自母站每日還原
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="link-info">
-          <span class="link-title exclusive-bg">專屬</span>
-          <div class="link-url">
-            <a href="https://demox3.edetw.com" target="_blank"
-              >https://demox3.edetw.com</a
-            >
-          </div>
-          <div style="color: #888; font-size: 0.98em; margin-top: 2px">
-            給特定客戶，未來計畫與子站合併（時程未定）
-          </div>
+        <div class="link-row">
+          <span class="link-label">App</span>
+          <a href="http://172.16.3.140:9000/" target="_blank" class="link-anchor">http://172.16.3.140:9000/</a>
         </div>
       </div>
     </div>
-  </div>
-</div>
-<div class="blog-section">
-  <swiper-container slides-per-view="1" pagination="true">
-    <swiper-slide *ngFor="let post of blogPosts">
-      <div class="blog-item blog-card">
-        <div class="blog-title">{{ post.title }}</div>
-        <div class="blog-date">{{ post.date }}</div>
-        <div class="blog-content">{{ post.content }}</div>
+
+    <!-- Testing -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-testing">Testing</span>
       </div>
-    </swiper-slide>
-  </swiper-container>
-</div>
+      <div class="card-links">
+        <div class="link-row">
+          <span class="link-label">前台</span>
+          <a href="https://xtlab.edetw.com/" target="_blank" class="link-anchor">https://xtlab.edetw.com/</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">後台</span>
+          <a href="https://xtlab.edetw.com:16890/" target="_blank" class="link-anchor">https://xtlab.edetw.com:16890/</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">App</span>
+          <a href="http://172.16.3.143:9000/" target="_blank" class="link-anchor">http://172.16.3.143:9000/</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- R -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-release">R</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://uofx.edetw.com/ede2" target="_blank" class="link-anchor">https://uofx.edetw.com/ede2</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PR -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-release">PR</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://uofxt.edetw.com/ede2" target="_blank" class="link-anchor">https://uofxt.edetw.com/ede2</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-prod">P</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://x.uof.tw/pede" target="_blank" class="link-anchor">https://x.uof.tw/pede</a>
+        </div>
+        <p class="card-note">e秒簽，沒有啟用外部串接</p>
+      </div>
+    </div>
+
+    <!-- PP -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-prod">PP</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://uofxp.edetw.com/" target="_blank" class="link-anchor">https://uofxp.edetw.com/</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 母 (internal only) -->
+    <div class="link-card" *ngIf="isInternalIp">
+      <div class="card-header">
+        <span class="env-badge badge-mother">母</span>
+        <span class="internal-only-badge"><span class="material-icons">lock</span> 內部</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://demoxdev.edetw.com" target="_blank" class="link-anchor">https://demoxdev.edetw.com</a>
+        </div>
+        <p class="card-note">DB 每日定時還原到子站，只保留 demo 用的公司別</p>
+        <p class="card-note danger"><span class="material-icons">warning</span> 僅限內部使用，勿外流</p>
+      </div>
+    </div>
+
+    <!-- 子 -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-child">子</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://demox.edetw.com/demo" target="_blank" class="link-anchor">https://demox.edetw.com/demo</a>
+        </div>
+        <p class="card-note">供客戶 demo 使用，來自母站每日還原</p>
+      </div>
+    </div>
+
+    <!-- 專屬 -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="env-badge badge-exclusive">專屬</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <a href="https://demox3.edetw.com" target="_blank" class="link-anchor">https://demox3.edetw.com</a>
+        </div>
+        <p class="card-note">給特定客戶，未來計畫與子站合併（時程未定）</p>
+      </div>
+    </div>
+
+    <!-- 手冊 -->
+    <div class="link-card">
+      <div class="card-header">
+        <span class="material-icons card-header-icon">menu_book</span>
+        <span class="card-header-text">手冊</span>
+      </div>
+      <div class="card-links">
+        <div class="link-row">
+          <span class="link-label">正式</span>
+          <a href="https://docs.uof.tw/" target="_blank" class="link-anchor">https://docs.uof.tw/</a>
+        </div>
+        <div class="link-row">
+          <span class="link-label">Beta</span>
+          <a href="https://betadocs.uof.tw/" target="_blank" class="link-anchor">https://betadocs.uof.tw/</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Blog / Updates Section -->
+  <section class="updates-section">
+    <h2 class="section-title">
+      <span class="section-title-icon material-icons">assignment</span> 最新更新
+    </h2>
+    <div class="blog-swiper-wrapper">
+      <swiper-container slides-per-view="1" pagination="true">
+        <swiper-slide *ngFor="let post of blogPosts">
+          <div class="blog-card">
+            <div class="blog-card-title">{{ post.title }}</div>
+            <div class="blog-card-date">{{ post.date }}</div>
+            <div class="blog-card-content">{{ post.content }}</div>
+          </div>
+        </swiper-slide>
+      </swiper-container>
+    </div>
+  </section>
+</main>
+
 <footer class="site-footer">
-  <span>&copy; 2025 KiwiTech.</span>
+  <span>&copy; {{ currentYear }} KiwiTech. All rights reserved.</span>
 </footer>
 
 <!-- Teams 聯絡浮板 -->
@@ -170,5 +204,5 @@
   (cdkDragEnded)="onDragEnded($event)"
   (click)="openFloatingPanel($event)"
 >
-  🧙‍♂️
+  <span class="material-icons">support_agent</span>
 </div>

@@ -18,7 +18,13 @@ register();
 export class AppComponent implements OnInit {
   isInternalIp = false;
   isDragging = false;
+  currentYear = new Date().getFullYear();
   blogPosts = [
+    {
+      title: '新增手冊連結',
+      date: '2026/05/03',
+      content: '卡片區新增「手冊」區塊，收錄正式版（docs.uof.tw）與 Beta 版（betadocs.uof.tw）手冊連結，方便快速查閱。'
+    },
     {
       title: '便利貼新功能上線',
       date: '2025/09/08 00:11',

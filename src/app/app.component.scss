@@ -1,202 +1,407 @@
+// ── Variables ──────────────────────────────────────────────
+$bg-base:       #0d1117;
+$bg-card:       #161b22;
+$bg-card-hover: #1c2129;
+$border-color:  #30363d;
+$border-purple: rgba(139, 92, 246, 0.25);
+$text-primary:  #e6edf3;
+$text-secondary:#8b949e;
+$purple:        #8b5cf6;
+$purple-light:  #a78bfa;
+$teal:          #2dd4bf;
+$blue:          #58a6ff;
+$yellow:        #fbbf24;
+$red:           #f87171;
+
+// ── Header ─────────────────────────────────────────────────
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 24px 0 18px 0;
-  text-align: center;
-  margin-bottom: 40px;
-  background: #000000b3;
-  box-shadow: 0 2px 12px rgba(60,60,67,0.06);
-}
-.site-header h2 {
-  color: #fff;
-  margin: 0 0 8px 0;
-  letter-spacing: 2px;
-}
-.site-header p {
-  color: #666;
-  font-size: 1.1rem;
-  margin: 0;
-  letter-spacing: 1px;
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-color;
+  padding: 0;
 }
 
-.site-footer {
-  position: static;
-  width: 100%;
-  text-align: center;
-  padding: 5rem 0;
-  color: #888;
-  font-size: 1rem;
-  background: #000;
-  letter-spacing: 1px;
-}
-
-.container {
-  max-width: 900px;
-  margin: auto;
-}
-.row {
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 12px;
 }
-.col-md-6 {
-  flex: 1 1 320px;
-  min-width: 320px;
-  box-sizing: border-box;
+
+.header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.link-info {
-  background: #e6e6e6;
-  border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-  padding: 28px 24px 20px 24px;
-  position: relative;
-}
-.link-info:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
-}
-.link-title {
-  display: inline-block;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 1px;
-  padding: 6px 18px;
+
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  margin-bottom: 18px;
-  color: #fff;
-  margin-right: 10px;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+
+  .material-icons {
+    font-size: 1.5rem;
+    color: $purple-light;
+  }
 }
-.dev-bg {
-  background: #888;
+
+.header-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+  background: linear-gradient(135deg, $purple-light 0%, $blue 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.testing-bg {
-  background: #11998e;
+
+.header-sub {
+  font-size: 0.82rem;
+  color: $text-secondary;
+  margin: 2px 0 0 0;
+  letter-spacing: 0.02em;
 }
-.r-bg {
-  background: #6a82fb;
+
+.warning-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: $red;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+
+  .material-icons {
+    font-size: 0.95rem;
+  }
 }
-.p-bg {
-  background: #ffd200;
-  color: #333;
+
+// ── Main Content ────────────────────────────────────────────
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
 }
-.mother-bg {
-  background: #fffbe6;
-  color: #7a5a00 !important;
+
+// ── Cards Grid ─────────────────────────────────────────────
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 52px;
 }
-.child-bg {
-  background: #e6fff7;
-  color: #0a4d3c !important;
+
+.link-card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  position: relative;
+  transition: border-color 0.22s, box-shadow 0.22s, transform 0.18s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, $border-purple 0%, transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+
+  &:hover {
+    border-color: $purple;
+    box-shadow: 0 0 0 1px $border-purple, 0 8px 32px rgba(139, 92, 246, 0.12);
+    transform: translateY(-2px);
+
+    &::before {
+      opacity: 1;
+    }
+  }
 }
-.exclusive-bg {
-  background: #f7e6ff;
-  color: #4e2a4e !important;
-}
-.link-desc {
-  color: #888;
-  font-size: 0.98em;
-  margin-top: 2px;
-}
-.link-url {
-  margin-bottom: 12px;
+
+.card-header {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 16px;
 }
-.link-url span {
-  font-size: 1rem;
-  color: #888;
-  min-width: 40px;
+
+.card-header-icon {
+  font-size: 1.2rem;
+  color: $purple-light;
 }
-.link-url a {
-  color: #4e54c8;
-  font-weight: 500;
-  text-decoration: none;
-  word-break: break-all;
-  transition: color 0.2s;
-  border-bottom: 1px dashed #b3b3b3;
+
+.card-header-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.04em;
 }
-.link-url a:hover {
-  color: #11998e;
-  border-bottom: 1px solid #11998e;
+
+// ── Environment Badges ─────────────────────────────────────
+.env-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  text-transform: uppercase;
 }
-@media (max-width: 900px) {
-  .row {
-    gap: 16px;
-  }
-  .col-md-6 {
-    max-width: 100%;
-  }
+
+.badge-dev {
+  background: rgba(139, 148, 158, 0.18);
+  border: 1px solid rgba(139, 148, 158, 0.35);
+  color: #8b949e;
 }
-@media (max-width: 600px) {
-  .container {
-    padding: 0 4px;
-  }
-  .link-info {
-    padding: 18px 8px 14px 12px;
+.badge-testing {
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: $teal;
+}
+.badge-release {
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  color: $blue;
+}
+.badge-prod {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: $yellow;
+}
+.badge-mother {
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #fcd34d;
+}
+.badge-child {
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  color: $teal;
+}
+.badge-exclusive {
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  color: $purple-light;
+}
+
+.internal-only-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  color: $red;
+  border-radius: 999px;
+
+  .material-icons {
+    font-size: 0.85rem;
   }
 }
 
-//---------------- teams浮板
+// ── Card Links ─────────────────────────────────────────────
+.card-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.link-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.link-label {
+  font-size: 0.78rem;
+  color: $text-secondary;
+  min-width: 36px;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: rgba(139, 148, 158, 0.1);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.link-anchor {
+  color: $blue;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.18s;
+  border-bottom: 1px dashed rgba(88, 166, 255, 0.3);
+  padding-bottom: 1px;
+
+  &:hover {
+    color: $purple-light;
+    border-bottom-color: $purple-light;
+  }
+}
+
+.card-note {
+  font-size: 0.82rem;
+  color: $text-secondary;
+  margin: 2px 0 0 0;
+  line-height: 1.5;
+
+  &.danger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: $red;
+    font-weight: 600;
+
+    .material-icons {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// ── Updates / Blog Section ──────────────────────────────────
+.updates-section {
+  margin-top: 16px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.04em;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title-icon {
+  font-size: 1.2rem;
+  color: $purple-light;
+}
+
+.blog-swiper-wrapper {
+  max-width: 500px;
+}
+
+.blog-card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.blog-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $text-primary;
+  padding: 20px 22px 12px;
+  border-bottom: 1px solid $border-color;
+  background: linear-gradient(90deg, rgba(139,92,246,0.06) 0%, transparent 80%);
+}
+
+.blog-card-date {
+  font-size: 0.8rem;
+  color: $text-secondary;
+  padding: 10px 22px 0;
+}
+
+.blog-card-content {
+  font-size: 0.92rem;
+  color: #8b949e;
+  padding: 8px 22px 20px;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+// ── Footer ─────────────────────────────────────────────────
+.site-footer {
+  background: $bg-base;
+  border-top: 1px solid $border-color;
+  text-align: center;
+  padding: 28px 0;
+  color: $text-secondary;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+// ── Teams Floating Panel ────────────────────────────────────
 .mini-floating-panel {
   position: fixed;
   right: 28px;
   bottom: 28px;
   z-index: 999;
-  background: #6264a74d;
-  color: #fff;
-  border: none;
+  background: rgba(98, 100, 167, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(98, 100, 167, 0.4);
   border-radius: 50%;
-  width: 56px;
-  height: 56px;
-  font-size: 2rem;
-  box-shadow: 0 4px 16px rgba(60, 60, 67, 0.13);
+  width: 54px;
+  height: 54px;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.mini-floating-panel:active {
-  cursor: grabbing;
-}
-//--------------------------
-.blog-section {
-  margin: 32px auto 24px auto;
-  max-width: 420px;
-}
-.blog-section h3 {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #4e54c8;
-  margin-bottom: 18px;
-  text-align: center;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.18s;
+
+  .material-icons {
+    font-size: 1.6rem;
+    color: $purple-light;
+  }
+
+  &:hover {
+    background: rgba(98, 100, 167, 0.4);
+    box-shadow: 0 6px 28px rgba(139, 92, 246, 0.35);
+    transform: scale(1.08);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
 }
 
-.blog-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border: 1px solid #e6e6e6;
+// ── Responsive ─────────────────────────────────────────────
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .main-content {
+    padding: 24px 12px 48px;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .blog-swiper-wrapper {
+    max-width: 100%;
+  }
 }
-.blog-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  padding: 30px;
-  background: #e6e6e6;
-}
-.blog-date {
-  font-size: 0.92em;
-  color: #888;
-  margin: 16px 30px;
-}
-.blog-content {
-  font-size: 1em;
-  color: #444;
-  white-space: pre-line;
-  margin: 0 30px 30px;
-}
+
