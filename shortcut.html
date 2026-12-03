@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>UOFX 測試站台｜快速連結便利貼</title>
+  <style>
+    /* 延用參考頁的單欄排版與明暗配色。 */
+    :root {
+      color-scheme: light;
+      --bg: #f4f7f8; --surface: #fff; --text: #16242b; --muted: #55686f;
+      --line: #d5dee1; --accent: #0a6a70; --tint: #dceff0; --code: #eef3f4;
+      --warning: #fff1d6; --warning-text: #6b4a00;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #10191c; --surface: #18252a; --text: #e4edef; --muted: #9bb0b6;
+        --line: #2e4047; --accent: #5ec8cc; --tint: #1d3b3f; --code: #0f1f24;
+        --warning: #3d3214; --warning-text: #f3d68a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px 96px; background: var(--bg); color: var(--text); font: 16px/1.75 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+    main { max-width: 800px; margin: auto; display: grid; gap: 36px; }
+    header, section { display: grid; gap: 12px; min-width: 0; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 30px; line-height: 1.3; }
+    h2 { font-size: 22px; line-height: 1.4; }
+    h3 { font-size: 16px; }
+    .eyebrow, .date, .note, footer { color: var(--muted); }
+    .eyebrow, .date, footer { font-size: 13px; }
+    .notice { padding: 8px 12px; border-radius: 8px; background: var(--warning); color: var(--warning-text); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    nav a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; text-decoration: none; }
+    nav a:hover, .contact:hover { border-color: var(--accent); }
+    section { scroll-margin-top: 16px; }
+    .table { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { background: var(--tint); }
+    thead th:first-child { width: 88px; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    td a { font-family: "IBM Plex Mono", Consolas, monospace; overflow-wrap: anywhere; }
+    td div + div { margin-top: 5px; }
+    .label { display: inline-block; margin-right: 8px; padding: 0 5px; background: var(--code); border-radius: 4px; font-size: 12px; }
+    .entries { display: grid; gap: 12px; }
+    article { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding-top: 12px; }
+    .contact { position: fixed; right: 16px; bottom: 16px; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); box-shadow: 0 2px 6px #0002; touch-action: none; }
+    .contact.is-dragging { cursor: grabbing; }
+    .contact svg { pointer-events: none; }
+    @media (max-width: 480px) {
+      thead th:first-child { width: 68px; }
+      th, td { padding-inline: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">UOFX · 內部工作台</p>
+      <h1>快速連結便利貼</h1>
+      <p class="notice">僅限內網使用，請勿外流</p>
+      <nav aria-label="頁內導覽">
+        <a href="#environments">測試站台</a>
+        <a href="#demo">Demo 站台</a>
+        <a href="#manual">使用/開發手冊</a>
+        <a href="#journal">跟我說說話</a>
+      </nav>
+    </header>
+
+    <!-- 沿用原首頁的連結與站台說明，依用途分成三組。 -->
+    <section id="environments" aria-labelledby="environments-title">
+      <h2 id="environments-title">測試站台</h2>
+      <div class="table"><table aria-labelledby="environments-title">
+        <thead><tr><th scope="col">環境</th><th scope="col">連結</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dev</th><td>
+            <div><span class="label">前台</span><a href="https://xdlab.edetw.com/" target="_blank" rel="noopener">https://xdlab.edetw.com/</a></div>
+            <div><span class="label">後台</span><a href="https://xdlab.edetw.com:16890/" target="_blank" rel="noopener">https://xdlab.edetw.com:16890/</a></div>
+            <div><span class="label">App</span><a href="http://172.16.3.140:9000/" target="_blank" rel="noopener">http://172.16.3.140:9000/</a></div>
+          </td></tr>
+          <tr><th scope="row">Testing</th><td>
+            <div><span class="label">前台</span><a href="https://xtlab.edetw.com/" target="_blank" rel="noopener">https://xtlab.edetw.com/</a></div>
+            <div><span class="label">後台</span><a href="https://xtlab.edetw.com:16890/" target="_blank" rel="noopener">https://xtlab.edetw.com:16890/</a></div>
+            <div><span class="label">App</span><a href="http://172.16.3.143:9000/" target="_blank" rel="noopener">http://172.16.3.143:9000/</a></div>
+          </td></tr>
+          <tr><th scope="row">R</th><td><a href="https://uofx.edetw.com/ede2" target="_blank" rel="noopener">https://uofx.edetw.com/ede2</a></td></tr>
+          <tr><th scope="row">PR</th><td><a href="https://uofxt.edetw.com/ede2" target="_blank" rel="noopener">https://uofxt.edetw.com/ede2</a></td></tr>
+          <tr><th scope="row">P</th><td><a href="https://x.uof.tw/pede" target="_blank" rel="noopener">https://x.uof.tw/pede</a><p class="note">e秒簽，沒有啟用外部串接</p></td></tr>
+          <tr><th scope="row">PP</th><td><a href="https://uofxp.edetw.com/" target="_blank" rel="noopener">https://uofxp.edetw.com/</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Demo 站台</h2>
+      <div class="table"><table aria-labelledby="demo-title">
+        <thead><tr><th scope="col">站台</th><th scope="col">連結</th></tr></thead>
+        <tbody>
+          <tr id="internal-site" hidden><th scope="row">母</th><td>
+            <a href="https://demoxdev.edetw.com" target="_blank" rel="noopener">https://demoxdev.edetw.com</a>
+            <p class="note">DB 每日定時還原到子站，只保留 demo 用的公司別</p>
+            <p class="notice">僅限內部使用，勿外流</p>
+          </td></tr>
+          <tr><th scope="row">子</th><td><a href="https://demox.edetw.com/demo" target="_blank" rel="noopener">https://demox.edetw.com/demo</a><p class="note">供客戶 demo 使用，來自母站每日還原</p></td></tr>
+          <tr><th scope="row">專屬</th><td><a href="https://demox3.edetw.com" target="_blank" rel="noopener">https://demox3.edetw.com</a><p class="note">給特定客戶，未來計畫與子站合併（時程未定）</p></td></tr>
+          <tr><th scope="row">POC</th><td><a href="https://poc.edetw.com/edetest" target="_blank" rel="noopener">https://poc.edetw.com/edetest</a><p class="note">供協銷使用</p></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="manual" aria-labelledby="manual-title">
+      <h2 id="manual-title">手冊</h2>
+      <div class="table"><table aria-labelledby="manual-title">
+        <thead><tr><th scope="col">版本</th><th scope="col">連結</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">正式</th><td><a href="https://docs.uof.tw/" target="_blank" rel="noopener">https://docs.uof.tw/</a></td></tr>
+          <tr><th scope="row">Beta</th><td><a href="https://betadocs.uof.tw/" target="_blank" rel="noopener">https://betadocs.uof.tw/</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 日誌直接寫在 HTML，離線也能讀取。 -->
+    <section id="journal">
+      <h2>跟我說說話</h2>
+      <div class="entries">
+        <article>
+          <div><span class="label">月會分享</span><time class="date" datetime="2026-11-26">2026/11/26</time></div>
+          <h3>11 月月會，聊聊資安掃描</h3>
+          <p>這次月會聊資安，我拿蓋房子來打比方：源碼掃描像看圖，弱點掃描像巡門窗，滲透測試就是請專家來試試門到底鎖得夠不夠牢。也順便聊了幾個實際遇到的案例，還有收到資安通報後我們都在忙什麼。簡報放下面，有空再翻翻就好～</p>
+          <p><a href="attachment/2026-11-26%20產二_Kiwi_UOFX資安掃描機制說明.pdf" download>下載月會簡報（PDF）</a></p>
+        </article>
+        <article><div><span class="label">胡思亂想</span><time class="date" datetime="2026-05-03">2026/05/03</time></div><h3>宇宙來的訊息</h3><p>很常在想這些訊息到底是從哪裡來的？抑或是從頭到尾都是自己的潛意識?</p></article>
+        <article><div><span class="label">風味</span><time class="date" datetime="2026-05-02">2026/05/02</time></div><h3>近期最喜歡的風味</h3><p>哥倫比亞 路易莎莊園 蜜桃樂園 水果蜜處理 中淺焙 甜桃、椰子糖、紅茶，學費繳了這麼多漸漸的也大概知道自己喜歡什麼樣的風味，雖然還是講不出風味細節，還覺得好有趣啊~</p></article>
+      </div>
+    </section>
+
+    <footer>&copy; <span id="year">2026</span> KiwiTech. All rights reserved.</footer>
+  </main>
+
+  <a id="contact" class="contact" href="msteams:/l/chat/0/0?users=yachun@edetw.com" aria-label="Teams 聯絡 kiwi" title="Teams 聯絡 kiwi" draggable="false">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 沿用原首頁的顯示條件；這不是存取控管，查詢失敗時維持隱藏。
+    fetch('https://api.ipify.org?format=json', { credentials: 'omit' })
+      .then(response => response.ok ? response.json() : null)
+      .then(result => {
+        if (typeof result?.ip === 'string' && result.ip.startsWith('172.16.')) {
+          document.getElementById('internal-site').hidden = false;
+        }
+      })
+      .catch(() => {});
+
+    // 超過拖曳門檻才搬移浮鈕，避免放開滑鼠時誤開 Teams。
+    const contact = document.getElementById('contact');
+    let press;
+    let moved = false;
+
+    /** 將浮鈕限制在可視範圍內。 */
+    function moveContact(left, top) {
+      contact.style.left = `${Math.max(0, Math.min(left, window.innerWidth - contact.offsetWidth))}px`;
+      contact.style.top = `${Math.max(0, Math.min(top, window.innerHeight - contact.offsetHeight))}px`;
+      contact.style.right = 'auto';
+      contact.style.bottom = 'auto';
+    }
+
+    contact.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const bounds = contact.getBoundingClientRect();
+      press = { id: event.pointerId, x: event.clientX, y: event.clientY, left: bounds.left, top: bounds.top };
+      moved = false;
+      contact.setPointerCapture(event.pointerId);
+    });
+    contact.addEventListener('pointermove', event => {
+      if (press?.id !== event.pointerId) return;
+      const deltaX = event.clientX - press.x;
+      const deltaY = event.clientY - press.y;
+      if (!moved && Math.hypot(deltaX, deltaY) < 6) return;
+      moved = true;
+      contact.classList.add('is-dragging');
+      moveContact(press.left + deltaX, press.top + deltaY);
+    });
+    contact.addEventListener('lostpointercapture', () => {
+      press = undefined;
+      contact.classList.remove('is-dragging');
+    });
+    contact.addEventListener('click', event => {
+      if (moved && event.detail !== 0) event.preventDefault();
+      moved = false;
+    });
+    window.addEventListener('resize', () => {
+      if (!contact.style.left) return;
+      const bounds = contact.getBoundingClientRect();
+      moveContact(bounds.left, bounds.top);
+    });
+  </script>
+</body>
+</html>
